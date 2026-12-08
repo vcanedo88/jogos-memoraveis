@@ -257,6 +257,7 @@ summary{color:var(--txt)}
 #memoApp .moPainel h3{background:var(--roxo);color:#fff;margin:0;padding:12px 16px;font-size:21px}
 #memoApp .moPainel .moDica{padding:6px 16px 0;font-size:12px}
 #memoApp .moPainel ol{margin:8px 12px}
+#memoApp .moPub{margin:0 0 14px;border:2px solid var(--roxo);border-radius:14px;padding:12px 16px}#memoApp .moPub h4{margin:0;font-size:17px;font-weight:800;color:var(--roxo)}#memoApp .moPubMeta{margin:2px 0 6px;font-size:13px;color:var(--txt2)}#memoApp .moPubMeta b{color:var(--roxo);font-size:15px}#memoApp .moPub ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}#memoApp #moPubMais{display:none;margin-top:6px;background:none;border:0;color:var(--roxo);font:700 13px Poppins,sans-serif;padding:0;cursor:pointer}@media(max-width:640px){#memoApp .moPub ol{grid-template-columns:minmax(0,1fr)}#memoApp #moPubTop:not(.aberto) li:nth-child(n+4){display:none}#memoApp #moPubMais{display:block}}#memoApp .moPub li{display:grid;grid-template-columns:22px auto auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--linha);font-size:12px}#memoApp .moPub li .n{font-weight:800;color:var(--roxo);text-align:center}#memoApp .moPub li .pc{font-weight:700;color:var(--verdeE)}#memoApp .moPub li .sub2{color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #memoApp .moPainel .moVazio,#memoApp .moPainel .moActs,#memoApp .moPainel .moSaida,#memoApp .moPainel #moAviso{margin-left:16px;margin-right:16px}
 #memoApp li{grid-template-columns:26px 36px minmax(0,1fr) auto;padding:6px 0}
 #memoApp li .n{font-size:20px}
@@ -283,6 +284,7 @@ summary{color:var(--txt)}
 <div class="moAba"><button class="moB cheio" id="moAbaLista">Jogos</button><button class="moB" id="moAbaTop">Meu top-10 (<span id="moNTop">0</span>)</button></div>
 <div class="moWrap">
  <div id="moLista">
+  <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem gerada envia o seu top-10 (anônimo, um por aparelho; vale o último). O ranking conta em quantas listas o jogo aparece.</p></div>
   <div class="moBar"><span class="moF" id="moFiltro"><button data-f="todos" class="on">Todos</button><button data-f="Brasileirão"><i class="k-BRA"></i>Brasileiro</button><button data-f="Copa do Brasil"><i class="k-CB"></i>Copa do Brasil</button><button data-f="Libertadores"><i class="k-LIB"></i>Libertadores</button><button data-f="Mundial"><i class="k-MUN"></i>Mundial</button></span>
   <select id="moClube" aria-label="Filtrar por clube"><option value="">Todos os clubes</option></select><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
   <p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
@@ -352,6 +354,16 @@ $m('moCopiar').addEventListener('click',async()=>{
 });
 const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 let ultimo=null,dl=null;
+/* ---------- top-10 do público (Apps Script + planilha "Jogos memoráveis – top-10 do público") ---------- */
+const VOTE_URL='';
+const DEV=(()=>{try{let d=localStorage.getItem('memoDev');if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('memoDev',d)}return d}catch(e){return Math.random().toString(36).slice(2,14)}})();
+function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({d:DEV,ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
+async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
+function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
+  $m('moPubMeta').innerHTML=P&&P.n?`<b>${fmtN(P.imgs)}</b> imagens geradas · <b>${fmtN(P.n)}</b> pessoas montaram o top-10`:'Ainda não chegou nenhuma lista. Monte o seu top-10, gere a imagem e seja o primeiro.';
+  $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${Math.round(100*r[1]/P.n)}%</span></li>`}).join(''):'';}
+carregaPub();
+$m('moPubMais').addEventListener('click',e=>{const o=$m('moPubTop');const ab=o.classList.toggle('aberto');e.target.textContent=ab?'Ver só os 3 primeiros ▴':'Ver o top-10 completo ▾'});
 let fmt='feed';
 document.querySelectorAll('#moFmt button').forEach(b=>b.addEventListener('click',()=>{fmt=b.dataset.f;document.querySelectorAll('#moFmt button').forEach(x=>x.classList.toggle('on',x===b))}));
 const REDES=[['M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'],
@@ -392,7 +404,7 @@ $m('moGerar').addEventListener('click',async()=>{
   if(logo){const h=56,w=logo.width*h/logo.height;x.drawImage(logo,xr-w,yc-h/2,w,h);xr-=w+18}
   x.fillStyle=TXT;x.font='700 26px Poppins';x.textAlign='right';x.fillText('@vcanedo',xr,yc+9);xr-=x.measureText('@vcanedo').width+16;
   for(let k=REDES.length-1;k>=0;k--){const p=new Path2D(REDES[k][0]);x.save();x.translate(xr-26,yc-13);x.scale(26/24,26/24);x.fillStyle=TXT;x.fill(p);x.restore();xr-=36}
-  ultimo=c;$m('moSaida').innerHTML=`<button class="moB cheio" id="moBaixar">Baixar imagem (${ST?'story':'feed'})</button><img src="${c.toDataURL('image/png')}" alt="Meu top-10 desde 2003">`;
+  ultimo=c;enviaTop();$m('moSaida').innerHTML=`<button class="moB cheio" id="moBaixar">Baixar imagem (${ST?'story':'feed'})</button><img src="${c.toDataURL('image/png')}" alt="Meu top-10 desde 2003">`;
   aviso('Se o download não abrir, segure a imagem para salvar ou tire um print.');
 });
 if(window.claude&&claude.use)claude.use('downloads').then(n=>{dl=n}).catch(()=>{});
