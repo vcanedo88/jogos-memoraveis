@@ -367,7 +367,7 @@ $m('moCopiar').addEventListener('click',async()=>{
 const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 let ultimo=null,dl=null;
 /* ---------- top-10 do público (Apps Script + planilha "Jogos memoráveis – top-10 do público") ---------- */
-const VOTE_URL='';
+const VOTE_URL='https://script.google.com/macros/s/AKfycbyLcueBV5YE7rD5zHYfZ0PjJu1aQKwuUjxIHlOsmnOxQxXXTgsdnUmqc6e0hfyJWnmsQA/exec';
 function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
 async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
 function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
