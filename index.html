@@ -412,9 +412,9 @@ $m('moGerar').addEventListener('click',async()=>{
   const t0=ST?170:46;x.strokeStyle=LIN;x.lineWidth=4;x.beginPath();x.moveTo(30,t0+110);x.lineTo(30,t0);x.lineTo(140,t0);x.stroke();
   x.strokeStyle=VERDE;x.beginPath();x.arc(30,t0,40,0,Math.PI/2);x.stroke();
   let y=ST?300:120;
-  x.textAlign='left';x.fillStyle=ROXO;x.font='700 26px Poppins';x.fillText('MEU TOP-10',M,y);
-  x.fillStyle=TXT;x.font='800 56px Poppins';x.fillText('Jogos memoráveis desde 2003',M,y+(ST?70:64),W-2*M);
-  x.fillStyle=TXT2;x.font='400 '+(ST?25:23)+'px Poppins';x.fillText('Clubes brasileiros no Brasileirão, na Copa do Brasil, na Libertadores e no Mundial',M,y+(ST?116:102),W-2*M);
+  x.textAlign='left';x.fillStyle=ROXO;x.font='700 26px Poppins';x.fillText('JOGOS MEMORÁVEIS',M,y);
+  x.fillStyle=TXT;x.font='800 56px Poppins';x.fillText('O meu top-10 desde 2003',M,y+(ST?70:64),W-2*M);
+  x.fillStyle=TXT2;x.font='400 '+(ST?25:23)+'px Poppins';x.fillText('Clubes brasileiros em Brasileirão, Copa do Brasil, Libertadores e Mundial',M,y+(ST?116:102),W-2*M);
   const y0=y+(ST?160:132),rodTopo=H-(ST?300:150),rh=(rodTopo-24-y0)/10;
   const crest=async(t,px,yc,sz)=>{if(E[t]){const im=await carrega(E[t]);if(im){const s=Math.min(sz/im.width,sz/im.height);x.drawImage(im,px-im.width*s/2,yc-im.height*s/2,im.width*s,im.height*s)}}else{x.fillStyle='#DCD6E4';x.beginPath();x.arc(px,yc,sz/2,0,7);x.fill();x.fillStyle=TXT;x.font='800 16px Poppins';x.textAlign='center';x.fillText(sig(t),px,yc+6)}};
   for(let i=0;i<10;i++){
