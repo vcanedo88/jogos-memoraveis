@@ -183,8 +183,15 @@ summary{color:var(--txt)}
 #memoApp .moF button{border:0;background:#fff;font:600 13px Poppins;padding:7px 12px;cursor:pointer;color:var(--txt2);display:inline-flex;align-items:center;gap:6px}
 #memoApp .moF button i{width:10px;height:10px;border-radius:3px;display:inline-block}
 #memoApp .moF button.on{background:var(--txt);color:#fff}
-#memoApp #moClube{font:600 14px Poppins,sans-serif;padding:7px 10px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--txt);max-width:220px}
-#memoApp #moClube.on{border-color:var(--roxo);color:var(--roxo)}
+#memoApp .moCl{position:relative}
+#memoApp #moClBtn{display:flex;align-items:center;gap:8px;font:600 14px Poppins,sans-serif;padding:6px 12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--txt);cursor:pointer;min-height:38px}
+#memoApp #moClBtn.on{border-color:var(--roxo);color:var(--roxo)}#memoApp #moClBtn img{width:22px;height:22px;object-fit:contain}#memoApp #moClBtn .seta{font-size:11px;color:var(--txt2)}
+#memoApp .moClLista{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:min(560px,92vw);max-height:360px;overflow:auto;background:#fff;border:1px solid var(--linha);border-radius:12px;box-shadow:0 10px 30px rgba(40,0,80,.16);padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px}
+#memoApp .moClLista[hidden]{display:none}
+#memoApp .moClLista button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 8px;border-radius:8px;font:500 13px Poppins,sans-serif;color:var(--txt);cursor:pointer;text-align:left}
+#memoApp .moClLista button:hover,#memoApp .moClLista button.on{background:#f1ebf6;color:var(--roxo)}#memoApp .moClLista img{width:24px;height:24px;object-fit:contain;flex:0 0 auto}#memoApp .moClLista small{color:var(--txt2);margin-left:auto}
+#memoApp .moClLista .todos{grid-column:1/-1;font-weight:700}
+#memoApp #moRes button.v.on{background:var(--verdeE);border-color:var(--verdeE);color:#fff}#memoApp #moRes button.e.on{background:#8f8a97;border-color:#8f8a97;color:#fff}#memoApp #moRes button.d.on{background:var(--verm);border-color:var(--verm);color:#fff}
 #memoApp .moR{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:800;color:#fff;flex:0 0 auto}
 #memoApp .moR.v{background:var(--verdeE)}#memoApp .moR.e{background:#a9a5b0}#memoApp .moR.d{background:var(--verm)}
 #memoApp .moSecao em{font-style:normal;font-weight:600;font-size:12px;margin-left:auto;color:var(--txt2)}
@@ -231,6 +238,7 @@ summary{color:var(--txt)}
 #memoApp li .bar{display:none}#memoApp li{grid-template-columns:20px 34px minmax(0,1fr) auto}
 #memoApp li .cp{font-size:9px;padding:3px 0}
 @media(max-width:640px){#memoApp .moGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#memoApp .moF{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}#memoApp .moF::-webkit-scrollbar{display:none}#memoApp .moF button{flex:1 0 auto;white-space:nowrap;font-size:12px;padding:8px 9px;justify-content:center}#memoApp #moRes button{padding:8px 4px;font-size:11.5px}#memoApp .moCl{width:100%}#memoApp #moClBtn{width:100%}#memoApp .moClLista{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
 #memoApp .moC{gap:6px;grid-template-columns:30px 34px auto minmax(0,1fr) 22px 22px}
 .cmpHead h2{margin:4px 0 4px}.cmpHead p{margin:0 0 14px;color:#5c5c5c}
 .cmpWrap{max-width:900px}.cmpT{width:100%;border-collapse:collapse;font-size:16px}
@@ -289,8 +297,8 @@ summary{color:var(--txt)}
  <div id="moLista">
   <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem gerada entra na conta (anônima). A % mostra em quantas das imagens o jogo aparece.</p></div>
   <div class="moBar"><span class="moF" id="moFiltro"><button data-f="todos" class="on">Todos</button><button data-f="Brasileirão"><i class="k-BRA"></i>Brasileiro</button><button data-f="Copa do Brasil"><i class="k-CB"></i>Copa do Brasil</button><button data-f="Libertadores"><i class="k-LIB"></i>Libertadores</button><button data-f="Mundial"><i class="k-MUN"></i>Mundial</button></span>
-  <select id="moClube" aria-label="Filtrar por clube"><option value="">Todos os clubes</option></select><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
-  <p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
+  <div class="moCl" id="moCl"><button type="button" id="moClBtn" aria-haspopup="listbox" aria-expanded="false"><span id="moClAt">Todos os clubes</span><span class="seta">▾</span></button><div class="moClLista" id="moClLista" role="listbox" hidden></div></div><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
+  <div class="moBar" id="moResBar" hidden><span class="moF" id="moRes"></span></div><p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
  </div>
  <div class="moPainel" id="moPainel"><h3>Meu top-10 desde 2003</h3><p class="moDica">Toque no jogo para pôr no seu top-10 (toque de novo para tirar). Arraste pelo ⠿ ou use as setas para mudar a ordem.</p>
   <ol id="moTop"></ol><div class="moVazio" id="moVazio">Nenhum jogo ainda.</div>
@@ -314,17 +322,22 @@ const fase=g=>g.t==='pc'?g.f.split(' · ')[0]:g.f.replace(/ \((ida|volta)\)/,', 
 const placar=g=>`${escudo(g.a)}<span>${g.ga} x ${g.gb}</span>${escudo(g.b)}`;
 const yt=g=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`${g.a} ${g.ga} x ${g.gb} ${g.b} ${g.c} ${g.y} melhores momentos`);
 
-let filtro='todos',busca='',clube='',top=[];
+let filtro='todos',busca='',clube='',resF='',top=[];
 try{top=JSON.parse(localStorage.getItem('memoTop')||'[]').filter(id=>byId[id]).slice(0,10)}catch(e){}
 const salva=()=>{try{localStorage.setItem('memoTop',JSON.stringify(top))}catch(e){}};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function lista(){
   const q=norm(busca.trim());
-  const Ls=G.filter(g=>(filtro==='todos'||g.c===filtro)&&(!clube||g.a===clube||g.b===clube)&&(!q||norm(`${g.a} ${g.b} ${g.y} ${g.c} ${g.f}`).includes(q)));
+  const res=g=>{if(!clube)return '';const [p,c]=g.a===clube?[g.ga,g.gb]:[g.gb,g.ga];return p>c?'v':p<c?'d':'e'};
+  const Ls0=G.filter(g=>(filtro==='todos'||g.c===filtro)&&(!clube||g.a===clube||g.b===clube)&&(!q||norm(`${g.a} ${g.b} ${g.y} ${g.c} ${g.f}`).includes(q)));
+  const tot={v:0,e:0,d:0};if(clube)Ls0.forEach(g=>tot[res(g)]++);
+  const Ls=clube&&resF?Ls0.filter(g=>res(g)===resF):Ls0;
+  $m('moResBar').hidden=!clube;
+  if(clube)$m('moRes').innerHTML=[['','Todos',Ls0.length],['v','Vitórias',tot.v],['e','Empates',tot.e],['d','Derrotas',tot.d]].map(([k,t,n])=>`<button type="button" data-r="${k}" class="${k}${resF===k?' on':''}">${t} (${n})</button>`).join('');
   const ORD=['Brasileirão','Copa do Brasil','Libertadores','Mundial'];
   Ls.sort((x,y)=>(ORD.indexOf(x.c)-ORD.indexOf(y.c))||(x.dt<y.dt?-1:x.dt>y.dt?1:0));
-  const nC={},vC={};const res=g=>{if(!clube)return '';const [p,c]=g.a===clube?[g.ga,g.gb]:[g.gb,g.ga];return p>c?'v':p<c?'d':'e'};Ls.forEach(g=>{nC[g.c]=(nC[g.c]||0)+1;if(clube){const r=res(g);vC[g.c]=vC[g.c]||{v:0,e:0,d:0};vC[g.c][r]++}});const tot={v:0,e:0,d:0};Object.values(vC).forEach(o=>{tot.v+=o.v;tot.e+=o.e;tot.d+=o.d});const ved=o=>`<em><b class="v">${o.v}V</b> · <b>${o.e}E</b> · <b class="d">${o.d}D</b></em>`;
-  $m('moCont').innerHTML=clube?`<b>${clube}</b>: ${Ls.length} jogo${Ls.length===1?'':'s'} · <b style="color:var(--verdeE)">${tot.v} vitória${tot.v===1?'':'s'}</b>, ${tot.e} empate${tot.e===1?'':'s'}, <b style="color:var(--verm)">${tot.d} derrota${tot.d===1?'':'s'}</b> (placar do jogo; pênaltis não contam)`:`${Ls.length} jogo${Ls.length===1?'':'s'} · por competição, em ordem cronológica`;
+  const nC={},vC={};Ls.forEach(g=>{nC[g.c]=(nC[g.c]||0)+1;if(clube){const r=res(g);vC[g.c]=vC[g.c]||{v:0,e:0,d:0};vC[g.c][r]++}});const ved=o=>`<em><b class="v">${o.v}V</b> · <b>${o.e}E</b> · <b class="d">${o.d}D</b></em>`;
+  $m('moCont').innerHTML=clube?`<b>${clube}</b>: ${Ls0.length} jogo${Ls0.length===1?'':'s'} · <b style="color:var(--verdeE)">${tot.v} vitória${tot.v===1?'':'s'}</b>, ${tot.e} empate${tot.e===1?'':'s'}, <b style="color:var(--verm)">${tot.d} derrota${tot.d===1?'':'s'}</b> (placar do jogo; pênaltis não contam)`:`${Ls.length} jogo${Ls.length===1?'':'s'} · por competição, em ordem cronológica`;
   let ult='';
   $m('moJogos').innerHTML=Ls.map(g=>{let cab='';if(g.c!==ult){ult=g.c;cab=`<div class="moSecao">${esc(g.c)}<span>${nC[g.c]} jogo${nC[g.c]===1?'':'s'}</span>${clube?ved(vC[g.c]):''}</div>`;}return cab+(()=>{const on=top.includes(g.id);return `<div class="moC${on?' sel':''}" data-id="${esc(g.id)}"><div class="moLin" title="${esc(g.a)} ${g.ga} x ${g.gb} ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="moY">${g.y}</span>${chip(g)}<span class="moS">${clube?`<span class="moR ${res(g)}">${res(g).toUpperCase()}</span>`:''}${placar(g)}</span><span class="moFa">${esc(fase(g))}</span><a class="moYt" href="${yt(g)}" target="_blank" rel="noopener" title="Melhores momentos no YouTube">${YT}</a><button class="moAdd" aria-label="${on?'Tirar do':'Pôr no'} top-10" title="${on?'Tirar do':'Pôr no'} top-10">${on?'✓':'+'}</button></div></div>`})()}).join('');
 }
@@ -357,7 +370,15 @@ $m('moTop').addEventListener('click',e=>{
 });
 document.querySelectorAll('#moFiltro button').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('#moFiltro button').forEach(x=>x.classList.toggle('on',x===b));lista()}));
 $m('moBusca').addEventListener('input',e=>{busca=e.target.value;lista()});
-{const n={};G.filter(g=>g.c==='Brasileirão'||g.c==='Copa do Brasil').forEach(g=>{n[g.a]=0;n[g.b]=0});G.forEach(g=>{if(g.a in n)n[g.a]++;if(g.b in n)n[g.b]++});const s=$m('moClube');Object.keys(n).sort((x,y)=>x.localeCompare(y,'pt')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`${c} (${n[c]})`;s.appendChild(o)});s.addEventListener('change',()=>{clube=s.value;s.classList.toggle('on',!!clube);lista()})}
+{const n={};G.filter(g=>g.c==='Brasileirão'||g.c==='Copa do Brasil').forEach(g=>{n[g.a]=0;n[g.b]=0});G.forEach(g=>{if(g.a in n)n[g.a]++;if(g.b in n)n[g.b]++});
+ const L=$m('moClLista'),B=$m('moClBtn'),img=c=>E[c]?`<img src="${E[c]}" alt="">`:'';
+ const abre=v=>{L.hidden=!v;B.setAttribute('aria-expanded',v)};
+ const monta=()=>{L.innerHTML=`<button type="button" class="todos${clube?'':' on'}" data-c="">Todos os clubes</button>`+Object.keys(n).sort((x,y)=>x.localeCompare(y,'pt')).map(c=>`<button type="button" data-c="${esc(c)}" class="${clube===c?'on':''}">${img(c)}<span>${esc(c)}</span><small>${n[c]}</small></button>`).join('')};
+ B.addEventListener('click',e=>{e.stopPropagation();monta();abre(L.hidden)});
+ L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clube=b.dataset.c;resF='';$m('moClAt').innerHTML=clube?`${img(clube)}${esc(clube)}`:'Todos os clubes';$m('moClAt').style.cssText='display:flex;align-items:center;gap:8px';B.classList.toggle('on',!!clube);abre(false);lista()});
+ document.addEventListener('click',e=>{if(!L.hidden&&!e.target.closest('#moCl'))abre(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
+ $m('moRes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;resF=b.dataset.r;lista()})}
 $m('moLimpar').addEventListener('click',()=>{top=[];salva();lista();painel();$m('moSaida').innerHTML='';aviso('')});
 const texto=()=>'Meu top-10 desde 2003:\n'+top.map((id,i)=>{const g=byId[id];return `${i+1}. ${g.a} ${g.ga}x${g.gb} ${g.b} (${g.c} ${g.y})`}).join('\n');
 $m('moCopiar').addEventListener('click',async()=>{
