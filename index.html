@@ -295,14 +295,14 @@ summary{color:var(--txt)}
 <div class="moAba"><button class="moB cheio" id="moAbaLista">Jogos</button><button class="moB" id="moAbaTop">Meu top-10 (<span id="moNTop">0</span>)</button></div>
 <div class="moWrap">
  <div id="moLista">
-  <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem gerada entra na conta (anônima). A % mostra em quantas das imagens o jogo aparece.</p></div>
+  <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem baixada entra na conta (anônima). A % mostra em quantas das imagens o jogo aparece.</p></div>
   <div class="moBar"><span class="moF" id="moFiltro"><button data-f="todos" class="on">Todos</button><button data-f="Brasileirão"><i class="k-BRA"></i>Brasileiro</button><button data-f="Copa do Brasil"><i class="k-CB"></i>Copa do Brasil</button><button data-f="Libertadores"><i class="k-LIB"></i>Libertadores</button><button data-f="Mundial"><i class="k-MUN"></i>Mundial</button></span>
   <div class="moCl" id="moCl"><button type="button" id="moClBtn" aria-haspopup="listbox" aria-expanded="false"><span id="moClAt">Todos os clubes</span><span class="seta">▾</span></button><div class="moClLista" id="moClLista" role="listbox" hidden></div></div><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
   <div class="moBar" id="moResBar" hidden><span class="moF" id="moRes"></span></div><p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
  </div>
  <div class="moPainel" id="moPainel"><h3>Meu top-10 desde 2003</h3><p class="moDica">Toque no jogo para pôr no seu top-10 (toque de novo para tirar). Arraste pelo ⠿ ou use as setas para mudar a ordem.</p>
   <ol id="moTop"></ol><div class="moVazio" id="moVazio">Nenhum jogo ainda.</div>
-  <div class="moActs"><span class="moFmt" id="moFmt"><button data-f="feed" class="on">Feed</button><button data-f="story">Story</button></span><button class="moB cheio" id="moGerar">Gerar imagem</button><button class="moB" id="moCopiar">Copiar lista</button><button class="moB" id="moLimpar">Limpar</button></div>
+  <div class="moActs"><span class="moFmt" id="moFmt"><button data-f="feed" class="on">Feed</button><button data-f="story">Story</button></span><button class="moB cheio" id="moGerar">Baixar imagem</button><button class="moB" id="moCopiar">Copiar lista</button><button class="moB" id="moLimpar">Limpar</button></div>
   <p class="moDica" id="moAviso"></p><div class="moSaida" id="moSaida"></div></div>
 </div></div>
 </main>
@@ -350,7 +350,7 @@ const aviso=t=>{$m('moAviso').textContent=t};
 $m('moJogos').addEventListener('click',e=>{
   if(e.target.closest('a'))return;const c=e.target.closest('.moC');if(!c)return;const id=c.dataset.id;
   {const k=top.indexOf(id);
-    if(k>=0)top.splice(k,1);else{if(top.length>=10){aviso('Seu top-10 está cheio: tire um jogo para colocar outro.');return}top.push(id)}
+    if(k>=0)top.splice(k,1);else{if(top.length>=10){aviso('Seu top-10 está cheio: tire um jogo para colocar outro.');return}if(!top.length){$m('moSaida').innerHTML='';aviso('')}top.push(id)}
     aviso('');salva();lista();painel()}
 });
 let dr=null;
@@ -383,7 +383,7 @@ $m('moLimpar').addEventListener('click',()=>{top=[];salva();lista();painel();$m(
 const texto=()=>'Meu top-10 desde 2003:\n'+top.map((id,i)=>{const g=byId[id];return `${i+1}. ${g.a} ${g.ga}x${g.gb} ${g.b} (${g.c} ${g.y})`}).join('\n');
 $m('moCopiar').addEventListener('click',async()=>{
   if(!top.length){aviso('Escolha pelo menos um jogo.');return}
-  try{await navigator.clipboard.writeText(texto());aviso('Lista copiada. Cole nos comentários do vídeo!')}catch(e){aviso('Não deu para copiar aqui. Gere a imagem e tire um print.')}
+  try{await navigator.clipboard.writeText(texto());aviso('Lista copiada. Cole nos comentários do vídeo!')}catch(e){aviso('Não deu para copiar aqui. Baixe a imagem.')}
 });
 const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 let ultimo=null,dl=null;
@@ -392,7 +392,7 @@ const VOTE_URL='https://script.google.com/macros/s/AKfycbyLcueBV5YE7rD5zHYfZ0PjJ
 function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
 async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
 function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
-  $m('moPubMeta').innerHTML=P&&P.imgs?`<b>${fmtN(P.imgs)}</b> ${P.imgs===1?'imagem gerada':'imagens geradas'}`:'Ainda não chegou nenhuma lista. Monte o seu top-10, gere a imagem e seja o primeiro.';
+  $m('moPubMeta').innerHTML=P&&P.imgs?`<b>${fmtN(P.imgs)}</b> ${P.imgs===1?'imagem baixada':'imagens baixadas'}`:'Ainda não chegou nenhuma lista. Monte o seu top-10, baixe a imagem e seja o primeiro.';
   $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${Math.round(100*r[1]/P.imgs)}%</span></li>`}).join(''):'';}
 carregaPub();
 $m('moPubMais').addEventListener('click',e=>{const o=$m('moPubTop');const ab=o.classList.toggle('aberto');e.target.textContent=ab?'Ver só os 3 primeiros ▴':'Ver o top-10 completo ▾'});
@@ -436,17 +436,18 @@ $m('moGerar').addEventListener('click',async()=>{
   if(logo){const h=56,w=logo.width*h/logo.height;x.drawImage(logo,xr-w,yc-h/2,w,h);xr-=w+18}
   x.fillStyle=TXT;x.font='700 26px Poppins';x.textAlign='right';x.fillText('@vcanedo',xr,yc+9);xr-=x.measureText('@vcanedo').width+16;
   for(let k=REDES.length-1;k>=0;k--){const p=new Path2D(REDES[k][0]);x.save();x.translate(xr-26,yc-13);x.scale(26/24,26/24);x.fillStyle=TXT;x.fill(p);x.restore();xr-=36}
-  ultimo=c;enviaTop();$m('moSaida').innerHTML=`<button class="moB cheio" id="moBaixar">Baixar imagem (${ST?'story':'feed'})</button><img src="${c.toDataURL('image/png')}" alt="Meu top-10 desde 2003">`;
-  aviso('Se o download não abrir, segure a imagem para salvar ou tire um print.');
+  ultimo=c;enviaTop();baixa(c,ST?'story':'feed');
+  $m('moSaida').innerHTML=`<img src="${c.toDataURL('image/png')}" alt="O meu top-10 desde 2003">`;
+  aviso('Imagem baixada e lista zerada para você montar outra. Se o download não abrir, segure a imagem abaixo para salvar ou tire um print.');
+  top=[];salva();lista();painel();
 });
 if(window.claude&&claude.use)claude.use('downloads').then(n=>{dl=n}).catch(()=>{});
-$m('moSaida').addEventListener('click',e=>{
-  if(!e.target.closest('#moBaixar')||!ultimo)return;
-  ultimo.toBlob(async b=>{
-    if(dl){try{await dl.save({filename:'meu-top10-canedo-'+fmt+'.png',data:b});aviso('Imagem salva!')}catch(err){aviso(err&&err.code==='declined'?'Download cancelado.':'Não deu para baixar aqui: segure a imagem para salvar ou tire um print.')}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meu-top10-canedo-'+fmt+'.png';document.body.appendChild(a);a.click();a.remove()}
+function baixa(cv,nome){
+  cv.toBlob(async b=>{
+    if(dl){try{await dl.save({filename:'meu-top10-canedo-'+nome+'.png',data:b})}catch(err){aviso(err&&err.code==='declined'?'Download cancelado. Segure a imagem abaixo para salvar.':'Não deu para baixar aqui: segure a imagem abaixo para salvar ou tire um print.')}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meu-top10-canedo-'+nome+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   },'image/png');
-});
+}
 const aba=(lis)=>{$m('moLista').classList.toggle('moOculta',!lis);$m('moPainel').classList.toggle('moOculta',lis);$m('moAbaLista').classList.toggle('cheio',lis);$m('moAbaTop').classList.toggle('cheio',!lis);if(!lis)scrollTo(0,0)};
 $m('moAbaLista').addEventListener('click',()=>aba(true));$m('moAbaTop').addEventListener('click',()=>aba(false));
 if(matchMedia('(max-width:900px)').matches)$m('moPainel').classList.add('moOculta');
