@@ -178,7 +178,11 @@ summary{color:var(--txt)}
 #memoApp .moHead b{color:var(--verdeE);font-weight:700}
 #memoApp .moHead strong{color:var(--roxo);font-weight:700}
 #memoApp .moWrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
-#memoApp .moBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#memoApp .moBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}#memoApp .moBar[hidden]{display:none}
+#memoApp .moSug{margin:18px 0 6px;border:2px dashed var(--roxo);border-radius:14px;padding:14px 16px}#memoApp .moSug h4{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--roxo)}#memoApp .moSug p{margin:0 0 8px;font-size:12.5px;color:var(--txt2)}
+#memoApp .moSug input,#memoApp .moSug textarea{width:100%;box-sizing:border-box;font:400 14px Poppins,sans-serif;padding:8px 10px;border:1px solid var(--linha);border-radius:10px;margin:0 0 8px;color:var(--txt)}#memoApp .moSug textarea{min-height:60px;resize:vertical}
+#memoApp .moSug .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#memoApp .moSug .ok{color:var(--verdeE);font-weight:700}#memoApp .moSug .erro{color:var(--verm);font-weight:700}
+#memoApp .moLinkSug{color:var(--roxo);font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
 #memoApp .moF{display:inline-flex;border:1px solid var(--linha);border-radius:10px;overflow:hidden}
 #memoApp .moF button{border:0;background:#fff;font:600 13px Poppins;padding:7px 12px;cursor:pointer;color:var(--txt2);display:inline-flex;align-items:center;gap:6px}
 #memoApp .moF button i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -298,7 +302,12 @@ summary{color:var(--txt)}
   <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem baixada entra na conta (anônima). A % mostra em quantas das imagens o jogo aparece.</p></div>
   <div class="moBar"><span class="moF" id="moFiltro"><button data-f="todos" class="on">Todos</button><button data-f="Brasileirão"><i class="k-BRA"></i>Brasileiro</button><button data-f="Copa do Brasil"><i class="k-CB"></i>Copa do Brasil</button><button data-f="Libertadores"><i class="k-LIB"></i>Libertadores</button><button data-f="Mundial"><i class="k-MUN"></i>Mundial</button></span>
   <div class="moCl" id="moCl"><button type="button" id="moClBtn" aria-haspopup="listbox" aria-expanded="false"><span id="moClAt">Todos os clubes</span><span class="seta">▾</span></button><div class="moClLista" id="moClLista" role="listbox" hidden></div></div><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
-  <div class="moBar" id="moResBar" hidden><span class="moF" id="moRes"></span></div><p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
+  <div class="moBar" id="moResBar" hidden><span class="moF" id="moRes"></span></div><p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos. Faltou algum jogo? <button type="button" class="moLinkSug" id="moIrSug">Sugira aqui</button>.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
+  <form class="moSug" id="moSug" autocomplete="off"><h4>Faltou algum jogo?</h4><p>Sugira um jogo de clube brasileiro desde 2003 no Brasileirão, na Copa do Brasil, na Libertadores ou no Mundial. Eu avalio todas as sugestões, e as aprovadas entram na lista.</p>
+   <input id="moSugJogo" maxlength="140" required placeholder="O jogo: times, placar, competição e ano (ex.: Vasco 1 x 0 Coritiba, final da Copa do Brasil 2011)">
+   <textarea id="moSugPor" maxlength="300" placeholder="Por que ele merece entrar? (opcional)"></textarea>
+   <input class="hp" id="moSugHp" tabindex="-1" aria-hidden="true" placeholder="não preencha">
+   <button class="moB cheio" type="submit">Enviar sugestão</button> <span id="moSugMsg" role="status"></span></form>
  </div>
  <div class="moPainel" id="moPainel"><h3>Meu top-10 desde 2003</h3><p class="moDica">Toque no jogo para pôr no seu top-10 (toque de novo para tirar). Arraste pelo ⠿ ou use as setas para mudar a ordem.</p>
   <ol id="moTop"></ol><div class="moVazio" id="moVazio">Nenhum jogo ainda.</div>
@@ -389,6 +398,16 @@ const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerr
 let ultimo=null,dl=null;
 /* ---------- top-10 do público (Apps Script + planilha "Jogos memoráveis – top-10 do público") ---------- */
 const VOTE_URL='https://script.google.com/macros/s/AKfycbyLcueBV5YE7rD5zHYfZ0PjJu1aQKwuUjxIHlOsmnOxQxXXTgsdnUmqc6e0hfyJWnmsQA/exec';
+function sugere(e){e.preventDefault();const msg=$m('moSugMsg'),j=$m('moSugJogo').value.trim(),por=$m('moSugPor').value.trim();
+  if($m('moSugHp').value)return;if(j.length<8){msg.className='erro';msg.textContent='Escreva o jogo com os times e o ano.';return}
+  let n=[];try{n=JSON.parse(localStorage.getItem('memoSug')||'[]').filter(t=>Date.now()-t<864e5)}catch(_){}
+  if(n.length>=10){msg.className='erro';msg.textContent='Você já mandou 10 sugestões hoje. Volte amanhã!';return}
+  if(!VOTE_URL){msg.className='erro';msg.textContent='Sugestões fechadas no momento.';return}
+  fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sug:j,por})}).then(()=>{
+    n.push(Date.now());try{localStorage.setItem('memoSug',JSON.stringify(n))}catch(_){}
+    msg.className='ok';msg.textContent='Sugestão enviada, valeu! Se for aprovada, o jogo aparece na lista.';$m('moSugJogo').value='';$m('moSugPor').value=''}).catch(()=>{msg.className='erro';msg.textContent='Não deu para enviar. Tente de novo.'})}
+$m('moSug').addEventListener('submit',sugere);
+$m('moIrSug').addEventListener('click',()=>{$m('moSug').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$m('moSugJogo').focus(),400)});
 function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
 async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
 function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
