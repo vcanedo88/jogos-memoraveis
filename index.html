@@ -218,8 +218,8 @@ summary{color:var(--txt)}
 #memoApp li .moS{justify-content:flex-start;font-size:15px;gap:6px;margin:0}
 #memoApp li .moS img,#memoApp li .moSig{width:22px;height:22px}
 #memoApp .moMini{display:flex;gap:1px;align-items:center}
-#memoApp .moMini button{width:20px;height:20px;border:0;background:none;font-size:11px;line-height:1;cursor:pointer;padding:0}
-#memoApp .moMini .up{color:#00AB48}#memoApp .moMini .dn{color:#c2281e}#memoApp .moMini .x{color:#9a96a3;font-size:12px}
+#memoApp .moMini button{width:28px;height:28px;border:0;background:none;font-size:16px;line-height:1;cursor:pointer;padding:0;border-radius:6px}#memoApp .moMini button:hover{background:#f1ebf6}
+#memoApp .moMini .up{color:#00AB48}#memoApp .moMini .dn{color:#c2281e}#memoApp .moMini .x{color:#9a96a3;font-size:18px}
 #memoApp .moVazio{color:var(--txt2);font-size:13px;padding:6px 0}
 #memoApp .moActs{display:flex;gap:5px;flex-wrap:wrap}
 #memoApp .moB{font:600 12px Poppins,sans-serif;border-radius:999px;padding:5px 11px;border:2px solid var(--roxo);background:#fff;color:var(--roxo);cursor:pointer}
@@ -259,7 +259,10 @@ summary{color:var(--txt)}
 #memoApp .moPainel ol{margin:8px 12px}
 #memoApp .moPub{margin:0 0 14px;border:2px solid var(--roxo);border-radius:14px;padding:12px 16px}#memoApp .moPub h4{margin:0;font-size:17px;font-weight:800;color:var(--roxo)}#memoApp .moPubMeta{margin:2px 0 6px;font-size:13px;color:var(--txt2)}#memoApp .moPubMeta b{color:var(--roxo);font-size:15px}#memoApp .moPub ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}#memoApp #moPubMais{display:none;margin-top:6px;background:none;border:0;color:var(--roxo);font:700 13px Poppins,sans-serif;padding:0;cursor:pointer}@media(max-width:640px){#memoApp .moPub ol{grid-template-columns:minmax(0,1fr)}#memoApp #moPubTop:not(.aberto) li:nth-child(n+4){display:none}#memoApp #moPubMais{display:block}}#memoApp .moPub li{display:grid;grid-template-columns:22px auto auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--linha);font-size:12px}#memoApp .moPub li .n{font-weight:800;color:var(--roxo);text-align:center}#memoApp .moPub li .pc{font-weight:700;color:var(--verdeE)}#memoApp .moPub li .sub2{color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #memoApp .moPainel .moVazio,#memoApp .moPainel .moActs,#memoApp .moPainel .moSaida,#memoApp .moPainel #moAviso{margin-left:16px;margin-right:16px}
-#memoApp li{grid-template-columns:26px 36px minmax(0,1fr) auto;padding:6px 0}
+#memoApp li{grid-template-columns:40px 36px minmax(0,1fr) auto;padding:6px 0}
+#memoApp #moTop li{cursor:grab;user-select:none;-webkit-user-select:none}#memoApp #moTop li.drag{background:#f1ebf6;box-shadow:0 4px 14px rgba(64,0,120,.18);cursor:grabbing;position:relative;z-index:3}
+#memoApp #moTop .n{display:flex;align-items:center;gap:3px;justify-content:flex-start}#memoApp .grip{color:#b9b4c2;font-size:16px;touch-action:none;cursor:grab;padding:4px 2px}
+#memoApp .moDicaL{margin:0 0 4px;font-size:12px;color:var(--txt2)}
 #memoApp li .n{font-size:20px}
 #memoApp li .moS{font-size:18px}
 #memoApp li .moS img,#memoApp li .moSig{width:30px;height:30px}
@@ -284,12 +287,12 @@ summary{color:var(--txt)}
 <div class="moAba"><button class="moB cheio" id="moAbaLista">Jogos</button><button class="moB" id="moAbaTop">Meu top-10 (<span id="moNTop">0</span>)</button></div>
 <div class="moWrap">
  <div id="moLista">
-  <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem gerada envia o seu top-10 (anônimo, um por aparelho; vale o último). O ranking conta em quantas listas o jogo aparece.</p></div>
+  <div class="moPub" id="moPub" hidden><h4>Top-10 do público</h4><p class="moPubMeta" id="moPubMeta"></p><ol id="moPubTop"></ol><button id="moPubMais" type="button">Ver o top-10 completo ▾</button><p class="moDica" style="padding:0">Cada imagem gerada entra na conta (anônima). A % mostra em quantas das imagens o jogo aparece.</p></div>
   <div class="moBar"><span class="moF" id="moFiltro"><button data-f="todos" class="on">Todos</button><button data-f="Brasileirão"><i class="k-BRA"></i>Brasileiro</button><button data-f="Copa do Brasil"><i class="k-CB"></i>Copa do Brasil</button><button data-f="Libertadores"><i class="k-LIB"></i>Libertadores</button><button data-f="Mundial"><i class="k-MUN"></i>Mundial</button></span>
   <select id="moClube" aria-label="Filtrar por clube"><option value="">Todos os clubes</option></select><input type="search" id="moBusca" placeholder="Buscar clube, ano ou competição"></div>
-  <p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
+  <p class="moDica moDicaL">Toque no jogo para pôr no seu top-10. O ícone vermelho <svg viewBox="0 0 20 14" width="16" height="11" style="vertical-align:-1px"><rect width="20" height="14" rx="3" fill="#e01b1b"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg> abre os melhores momentos.</p><p class="moCont" id="moCont"></p><div class="moGrid" id="moJogos"></div>
  </div>
- <div class="moPainel" id="moPainel"><h3>Meu top-10 desde 2003</h3><p class="moDica">Toque no jogo para pôr no seu top-10 (toque de novo para tirar). O ícone vermelho abre os melhores momentos.</p>
+ <div class="moPainel" id="moPainel"><h3>Meu top-10 desde 2003</h3><p class="moDica">Toque no jogo para pôr no seu top-10 (toque de novo para tirar). Arraste pelo ⠿ ou use as setas para mudar a ordem.</p>
   <ol id="moTop"></ol><div class="moVazio" id="moVazio">Nenhum jogo ainda.</div>
   <div class="moActs"><span class="moFmt" id="moFmt"><button data-f="feed" class="on">Feed</button><button data-f="story">Story</button></span><button class="moB cheio" id="moGerar">Gerar imagem</button><button class="moB" id="moCopiar">Copiar lista</button><button class="moB" id="moLimpar">Limpar</button></div>
   <p class="moDica" id="moAviso"></p><div class="moSaida" id="moSaida"></div></div>
@@ -327,7 +330,7 @@ function lista(){
 }
 function painel(){
   $m('moNTop').textContent=top.length;$m('moVazio').style.display=top.length?'none':'block';
-  $m('moTop').innerHTML=top.map((id,i)=>{const g=byId[id];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span>
+  $m('moTop').innerHTML=top.map((id,i)=>{const g=byId[id];return `<li data-id="${esc(id)}" title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n"><span class="grip" aria-hidden="true">⠿</span>${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span>
   <span class="moMini"><button class="up" aria-label="Subir" data-m="-1" data-i="${i}">▲</button><button class="dn" aria-label="Descer" data-m="1" data-i="${i}">▼</button><button class="x" aria-label="Tirar" data-x="${i}">✕</button></span><span class="sub2">${esc(g.c)} ${g.y} · ${esc(fase(g))}</span></li>`}).join('');
 }
 const aviso=t=>{$m('moAviso').textContent=t};
@@ -337,8 +340,17 @@ $m('moJogos').addEventListener('click',e=>{
     if(k>=0)top.splice(k,1);else{if(top.length>=10){aviso('Seu top-10 está cheio: tire um jogo para colocar outro.');return}top.push(id)}
     aviso('');salva();lista();painel()}
 });
+let dr=null;
+$m('moTop').addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(!li||e.target.closest('button'))return;if(e.pointerType!=='mouse'&&!e.target.closest('.grip'))return;
+  dr={li,y:e.clientY,moved:false};try{li.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType!=='mouse')e.preventDefault()});
+$m('moTop').addEventListener('pointermove',e=>{if(!dr)return;if(!dr.moved){if(Math.abs(e.clientY-dr.y)<5)return;dr.moved=true;dr.li.classList.add('drag')}
+  const ol=$m('moTop'),out=[...ol.children].filter(x=>x!==dr.li);const alvo=out.find(x=>{const r=x.getBoundingClientRect();return e.clientY<r.top+r.height/2});
+  if(alvo){if(alvo!==dr.li.nextSibling)ol.insertBefore(dr.li,alvo)}else if(ol.lastElementChild!==dr.li)ol.appendChild(dr.li)});
+const fimDr=()=>{if(!dr)return;const m=dr.moved;dr.li.classList.remove('drag');dr=null;if(!m)return;top=[...$m('moTop').children].map(x=>x.dataset.id);salva();lista();painel();semClique=true;setTimeout(()=>semClique=false,0)};
+let semClique=false;
+$m('moTop').addEventListener('pointerup',fimDr);$m('moTop').addEventListener('pointercancel',fimDr);
 $m('moTop').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+  if(semClique)return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.x!==undefined)top.splice(+b.dataset.x,1);
   else{const i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=top.length)return;[top[i],top[j]]=[top[j],top[i]]}
   salva();lista();painel();
@@ -356,12 +368,11 @@ const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerr
 let ultimo=null,dl=null;
 /* ---------- top-10 do público (Apps Script + planilha "Jogos memoráveis – top-10 do público") ---------- */
 const VOTE_URL='';
-const DEV=(()=>{try{let d=localStorage.getItem('memoDev');if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('memoDev',d)}return d}catch(e){return Math.random().toString(36).slice(2,14)}})();
-function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({d:DEV,ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
+function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ids:top.slice(0,10)})}).then(()=>setTimeout(carregaPub,65000)).catch(()=>{})}catch(e){}}
 async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
 function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
-  $m('moPubMeta').innerHTML=P&&P.n?`<b>${fmtN(P.imgs)}</b> imagens geradas · <b>${fmtN(P.n)}</b> pessoas montaram o top-10`:'Ainda não chegou nenhuma lista. Monte o seu top-10, gere a imagem e seja o primeiro.';
-  $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${Math.round(100*r[1]/P.n)}%</span></li>`}).join(''):'';}
+  $m('moPubMeta').innerHTML=P&&P.imgs?`<b>${fmtN(P.imgs)}</b> ${P.imgs===1?'imagem gerada':'imagens geradas'}`:'Ainda não chegou nenhuma lista. Monte o seu top-10, gere a imagem e seja o primeiro.';
+  $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${Math.round(100*r[1]/P.imgs)}%</span></li>`}).join(''):'';}
 carregaPub();
 $m('moPubMais').addEventListener('click',e=>{const o=$m('moPubTop');const ab=o.classList.toggle('aberto');e.target.textContent=ab?'Ver só os 3 primeiros ▴':'Ver o top-10 completo ▾'});
 let fmt='feed';
