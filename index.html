@@ -412,7 +412,9 @@ function enviaTop(){if(!VOTE_URL||!top.length)return;try{fetch(VOTE_URL,{method:
 async function carregaPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;mostraPub(await r.json())}catch(e){}}
 function mostraPub(P){const s=$m('moPub');s.hidden=false;const fmtN=v=>v.toLocaleString('pt-BR');
   $m('moPubMeta').innerHTML=P&&P.imgs?`<b>${fmtN(P.imgs)}</b> ${P.imgs===1?'imagem baixada':'imagens baixadas'}`:'Ainda não chegou nenhuma lista. Monte o seu top-10, baixe a imagem e seja o primeiro.';
-  $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y}"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${Math.round(100*r[1]/P.imgs)}%</span></li>`}).join(''):'';}
+  if(P&&P.imgs)$m('moPubMeta').innerHTML+=' · ordem por pontos: 10 para o 1º da lista, 1 para o 10º';
+  /* 08/12/2026: ordena por pontos (posição nas listas); desempate pelo número de listas */
+  $m('moPubTop').innerHTML=P&&P.rank?P.rank.filter(r=>byId[r[0]]).sort((a,b)=>(b[2]||0)-(a[2]||0)||b[1]-a[1]).slice(0,10).map((r,i)=>{const g=byId[r[0]];return `<li title="${esc(g.a)} x ${esc(g.b)} · ${esc(g.c)} ${g.y} · em ${Math.round(100*r[1]/P.imgs)}% das listas"><span class="n">${i+1}</span>${chip(g)}<span class="moS">${placar(g)}</span><span class="sub2">${esc(g.c)} ${g.y}</span><span class="pc">${(r[2]||0).toLocaleString('pt-BR')} pts</span></li>`}).join(''):'';}
 carregaPub();
 $m('moPubMais').addEventListener('click',e=>{const o=$m('moPubTop');const ab=o.classList.toggle('aberto');e.target.textContent=ab?'Ver só os 3 primeiros ▴':'Ver o top-10 completo ▾'});
 let fmt='feed';
